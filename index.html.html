@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酸菜靈魂圖鑑｜你是哪一種酸菜？Z世代怕生社交配對測驗</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Space Grotesk"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        mustard: '#FACC15',
+                        pickled: '#65A30D',
+                        pickledDark: '#3F6212',
+                        chili: '#EF4444',
+                        cream: '#FEFCE8',
+                        ink: '#18181B',
+                    },
+                    boxShadow: {
+                        'neo': '4px 4px 0px 0px #18181B',
+                        'neo-lg': '8px 8px 0px 0px #18181B',
+                        'neo-sm': '2px 2px 0px 0px #18181B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF2;
+            background-image: radial-gradient(rgba(24, 24, 27, 0.16) 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+            color: #18181B;
+            overflow-x: hidden;
+            transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
+        }
+
+        .bg-bubble {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            transition: transform 1.2s ease, opacity 0.6s ease;
+        }
+
+        .neo-btn {
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+        }
+        .neo-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #18181B;
+        }
+        .neo-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px 0px #18181B;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        @keyframes radarPulse {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .radar-ring {
+            animation: radarPulse 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+    </style>
+</head>
+<body id="app-body" class="min-h-screen flex flex-col justify-between selection:bg-mustard selection:text-ink relative">
+
+    <!-- 背景微漂浮酸菜氛圍裝飾 -->
+    <div id="bg-deco-1" class="bg-bubble top-20 left-6 text-5xl sm:text-6xl animate-float">🥬</div>
+    <div id="bg-deco-2" class="bg-bubble bottom-28 right-8 text-5xl sm:text-6xl animate-float" style="animation-delay: 1.5s;">🍲</div>
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-ink px-4 py-3">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+            <button onclick="goHome()" class="flex items-center gap-2 group text-left">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-mustard border-2 border-ink shadow-neo-sm text-xl group-hover:rotate-12 transition-transform">
+                    🥬
+                </span>
+                <div>
+                    <span class="font-black text-base sm:text-lg tracking-tight block leading-none">酸菜靈魂圖鑑</span>
+                    <span class="text-[11px] font-bold text-pickledDark tracking-wider">SAUERKRAUT SOUL MATCH</span>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2">
+                <button onclick="copyShareLink()" class="neo-btn bg-mustard text-ink font-black text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-ink shadow-neo-sm flex items-center gap-1">
+                    <span>🔗</span>
+                    <span class="hidden sm:inline">分享測驗連結</span>
+                    <span class="sm:hidden">分享</span>
+                </button>
+                <button onclick="openEncyclopedia()" class="neo-btn bg-white text-ink font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-ink shadow-neo-sm flex items-center gap-1.5">
+                    <span>📖</span>
+                    <span>10種酸菜圖鑑</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="relative z-10 flex-grow max-w-3xl w-full mx-auto px-4 py-6 sm:py-10">
+
+        <!-- ==================== 1. 首頁 (WELCOME SCREEN) ==================== -->
+        <section id="view-home" class="space-y-6">
+            <div class="bg-white border-4 border-ink rounded-3xl p-6 sm:p-10 shadow-neo-lg relative overflow-hidden">
+                <div class="inline-flex items-center gap-1.5 bg-mustard border-2 border-ink rounded-full px-3.5 py-1 text-xs font-black shadow-neo-sm mb-4">
+                    <span>⚡ Z世代社恐友善企劃</span>
+                    <span class="bg-chili text-white px-1.5 py-0.2 rounded-full text-[10px]">15題完整版</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-7 space-y-4">
+                        <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+                            你是哪一種<span class="bg-mustard px-2 rounded-lg border-2 border-ink inline-block -rotate-1">酸菜</span>？
+                        </h1>
+                        <p class="text-base sm:text-lg font-bold text-zinc-700 leading-relaxed">
+                            想多認識新朋友，但想到「要自己找話題、怕冷場」社交電池就瞬間歸零？
+                        </p>
+                        <p class="text-sm text-zinc-600 leading-relaxed bg-cream p-3.5 rounded-2xl border-2 border-ink">
+                            透過 <strong>15 道</strong> Z 世代社恐情境題，測出你的專屬酸菜人格！系統只會幫你配對到<strong>「跟你完全同款酸菜」</strong>的飯友——頻率一樣、怕生程度相同，安靜一起嗑鍋酸菜魚也不尷尬！
+                        </p>
+                    </div>
+
+                    <!-- 主視覺酸菜角色插畫 -->
+                    <div class="md:col-span-5 flex flex-col items-center justify-center">
+                        <div class="w-44 h-44 sm:w-52 sm:h-52 bg-mustard/45 border-4 border-ink rounded-3xl flex items-center justify-center shadow-neo animate-float relative">
+                            <svg viewBox="0 0 200 200" class="w-44 h-44">
+                                <defs>
+                                    <linearGradient id="jarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#FDE047"/>
+                                        <stop offset="100%" stop-color="#EAB308"/>
+                                    </linearGradient>
+                                </defs>
+                                <ellipse cx="100" cy="176" rx="46" ry="8" fill="#18181B" opacity="0.2"/>
+                                <path d="M55 78 C38 98, 43 155, 65 170 L135 170 C157 155, 162 98, 145 78 Z" fill="url(#jarGrad)" stroke="#18181B" stroke-width="6"/>
+                                <path d="M62 88 C52 108, 55 145, 68 158" fill="none" stroke="#FEF9C3" stroke-width="4" stroke-linecap="round"/>
+                                <rect x="60" y="60" width="80" height="18" rx="9" fill="#84CC16" stroke="#18181B" stroke-width="6"/>
+                                <path d="M70 60 C62 28, 86 16, 100 33 C114 16, 138 28, 130 60" fill="#A3E635" stroke="#18181B" stroke-width="6" stroke-linejoin="round"/>
+                                <path d="M84 28 Q80 42 82 52" fill="none" stroke="#ECFCCB" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M116 28 Q120 42 118 52" fill="none" stroke="#ECFCCB" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="88" cy="46" r="4.5" fill="#18181B"/>
+                                <circle cx="112" cy="46" r="4.5" fill="#18181B"/>
+                                <circle cx="89.5" cy="44.5" r="1.5" fill="#FFF"/>
+                                <circle cx="113.5" cy="44.5" r="1.5" fill="#FFF"/>
+                                <ellipse cx="78" cy="52" rx="6" ry="3.5" fill="#EF4444" opacity="0.75"/>
+                                <ellipse cx="122" cy="52" rx="6" ry="3.5" fill="#EF4444" opacity="0.75"/>
+                                <path d="M95 51 Q100 55 105 51" fill="none" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+                                <rect x="74" y="100" width="52" height="46" rx="8" fill="#FEFCE8" stroke="#18181B" stroke-width="4"/>
+                                <text x="100" y="130" font-size="24" font-weight="900" text-anchor="middle" fill="#18181B">酸</text>
+                            </svg>
+                            <span class="absolute -bottom-3 -right-3 bg-chili text-white text-xs font-black px-3 py-1 rounded-full border-2 border-ink shadow-neo-sm rotate-6">
+                                同類才配對！
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 數據亮點列 -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-4 my-6">
+                    <div class="bg-cream border-2 border-ink rounded-2xl p-3 text-center">
+                        <div class="font-display font-black text-xl sm:text-2xl text-pickledDark">10 種</div>
+                        <div class="text-xs font-bold text-zinc-600">獨家酸菜人格</div>
+                    </div>
+                    <div class="bg-cream border-2 border-ink rounded-2xl p-3 text-center">
+                        <div class="font-display font-black text-xl sm:text-2xl text-chili">100%</div>
+                        <div class="text-xs font-bold text-zinc-600">同角色精準匹配</div>
+                    </div>
+                    <div class="bg-cream border-2 border-ink rounded-2xl p-3 text-center">
+                        <div class="font-display font-black text-xl sm:text-2xl text-ink">0 尷尬</div>
+                        <div class="text-xs font-bold text-zinc-600">內建破冰約飯卡</div>
+                    </div>
+                </div>
+
+                <!-- 開始測驗按鈕 -->
+                <button onclick="startQuiz()" class="neo-btn w-full bg-pickled hover:bg-lime-600 text-white font-black text-lg sm:text-xl py-4 px-6 rounded-2xl border-4 border-ink shadow-neo flex items-center justify-center gap-3">
+                    <span>開始發酵我的酸菜靈魂</span>
+                    <span class="bg-mustard text-ink text-sm px-2.5 py-0.5 rounded-lg border-2 border-ink">GO →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 測驗進行區 (QUIZ SCREEN) ==================== -->
+        <section id="view-quiz" class="hidden space-y-5">
+            <!-- 進度條與酸菜發酵進度 -->
+            <div class="bg-white border-4 border-ink rounded-2xl p-4 shadow-neo">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-black mb-2">
+                    <span class="flex items-center gap-1.5">
+                        <span id="quiz-progress-emoji" class="text-lg">🌱</span>
+                        <span>發酵進度：<span id="quiz-step-text" class="text-pickledDark">1 / 15</span></span>
+                    </span>
+                    <span id="quiz-percent-text" class="bg-mustard px-2 py-0.5 rounded-md border-2 border-ink">7%</span>
+                </div>
+                <div class="w-full h-4 bg-cream rounded-full border-2 border-ink overflow-hidden p-0.5">
+                    <div id="quiz-progress-bar" class="h-full bg-pickled rounded-full transition-all duration-300" style="width: 7%"></div>
+                </div>
+            </div>
+
+            <!-- 題目卡片 -->
+            <div class="bg-white border-4 border-ink rounded-3xl p-6 sm:p-8 shadow-neo-lg">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="inline-block bg-cream border-2 border-ink rounded-xl px-3 py-1 text-xs font-black text-pickledDark" id="question-tag">
+                        情境 #01｜聚會前夕
+                    </div>
+                    <div id="question-scene-icon" class="w-10 h-10 rounded-xl bg-mustard/50 border-2 border-ink flex items-center justify-center text-xl shadow-neo-sm">
+                        📱
+                    </div>
+                </div>
+                <h2 id="question-title" class="text-xl sm:text-2xl font-black leading-snug mb-6">
+                    題目載入中...
+                </h2>
+
+                <!-- 四個選項容器 -->
+                <div id="options-container" class="space-y-3.5"></div>
+
+                <!-- 上一題按鈕 -->
+                <div class="mt-6 pt-4 border-t-2 border-dashed border-zinc-300 flex justify-between items-center">
+                    <button id="btn-prev" onclick="prevQuestion()" class="text-xs sm:text-sm font-bold text-zinc-500 hover:text-ink flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-cream transition-colors">
+                        ← 上一題
+                    </button>
+                    <span class="text-xs font-bold text-zinc-400">憑直覺選就好，別想太多！</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 測驗計算過場 (LOADING SCREEN) ==================== -->
+        <section id="view-loading" class="hidden">
+            <div class="bg-white border-4 border-ink rounded-3xl p-8 sm:p-12 shadow-neo-lg text-center space-y-6">
+                <div class="w-24 h-24 mx-auto bg-mustard border-4 border-ink rounded-full flex items-center justify-center text-5xl animate-bounce shadow-neo">
+                    🥬
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-2xl font-black">正在封甕發酵你的靈魂酸度...</h2>
+                    <p id="loading-subtext" class="text-sm font-bold text-zinc-600">正在分析你的社恐指數與高湯適配度</p>
+                </div>
+                <div class="max-w-xs mx-auto w-full h-3 bg-cream rounded-full border-2 border-ink overflow-hidden">
+                    <div class="h-full bg-chili animate-pulse w-full"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 測驗結果與同角色配對 (RESULT & MATCH SCREEN) ==================== -->
+        <section id="view-result" class="hidden space-y-8">
+            
+            <!-- 結果角色主卡片 -->
+            <div id="result-card" class="bg-white border-4 border-ink rounded-3xl overflow-hidden shadow-neo-lg">
+                <div id="res-header-bg" class="bg-mustard border-b-4 border-ink px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-black text-xs sm:text-sm tracking-wider bg-white px-3 py-1 rounded-full border-2 border-ink">
+                        YOUR SAUERKRAUT SOUL
+                    </span>
+                    <span id="res-code" class="font-display font-black text-sm bg-ink text-mustard px-3 py-1 rounded-full">
+                        #01 脆度MAX
+                    </span>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-5 flex flex-col items-center">
+                            <div id="res-illustration" class="w-44 h-44 sm:w-48 sm:h-48 rounded-3xl border-4 border-ink shadow-neo flex items-center justify-center bg-cream p-3"></div>
+                        </div>
+
+                        <div class="md:col-span-7 space-y-4">
+                            <div>
+                                <div id="res-tagline" class="text-xs sm:text-sm font-black text-chili mb-1">「表面開朗，內心小劇場演完八點檔」</div>
+                                <h1 id="res-name" class="text-3xl sm:text-4xl font-black tracking-tight">脆口黃金酸菜</h1>
+                            </div>
+
+                            <div id="res-tags" class="flex flex-wrap gap-2"></div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                <div class="bg-cream border-2 border-ink rounded-2xl p-3">
+                                    <div class="text-xs font-bold text-zinc-500 mb-1">🫣 怕生社恐指數</div>
+                                    <div id="res-shyness" class="font-black text-base text-ink">★★★★☆ (82%)</div>
+                                </div>
+                                <div class="bg-cream border-2 border-ink rounded-2xl p-3">
+                                    <div class="text-xs font-bold text-zinc-500 mb-1">🍲 命定酸菜料理</div>
+                                    <div id="res-dish" class="font-black text-base text-pickledDark">酸菜白肉鍋</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-cream border-2 border-ink rounded-2xl p-4 sm:p-5 space-y-3">
+                        <h3 class="font-black text-base flex items-center gap-2">
+                            <span>🔍</span>
+                            <span>你的酸菜靈魂成分解析</span>
+                        </h3>
+                        <p id="res-desc" class="text-sm sm:text-base text-zinc-700 leading-relaxed font-medium">描述文字...</p>
+                        <div class="pt-2 border-t-2 border-dashed border-zinc-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-bold">
+                            <span class="text-pickledDark">💡 社交充電秘訣：<span id="res-tip" class="text-ink">跟同款酸菜一起吃飯，不用硬找話題。</span></span>
+                        </div>
+                    </div>
+
+                    <!-- 分享與重測按鈕列 -->
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="copyResultText()" class="neo-btn flex-1 bg-mustard text-ink font-black text-sm py-3 px-4 rounded-xl border-2 border-ink shadow-neo-sm flex items-center justify-center gap-2">
+                            <span>📋</span>
+                            <span id="copy-btn-text">複製我的酸菜結果＆連結</span>
+                        </button>
+                        <button onclick="startQuiz()" class="neo-btn bg-white text-ink font-bold text-sm py-3 px-4 rounded-xl border-2 border-ink shadow-neo-sm">
+                            🔄 重新測驗
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== 核心亮點：同款酸菜角色限定配對區 ==================== -->
+            <div id="match-section-box" class="bg-mustard border-4 border-ink rounded-3xl p-6 sm:p-8 shadow-neo-lg relative overflow-hidden transition-colors duration-500">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 bg-ink text-mustard text-xs font-black px-3 py-1 rounded-full mb-2">
+                            <span>🎯 同類雷達已鎖定 · 100% 同角色匹配</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black leading-tight">
+                            尋找同款「<span id="match-role-title" class="underline decoration-chili decoration-4">脆口黃金酸菜</span>」飯友
+                        </h2>
+                        <p class="text-xs sm:text-sm font-bold text-zinc-900 mt-1">
+                            系統已自動屏蔽其他 9 種酸菜，只配對<strong>測出完全相同角色</strong>的 Z 世代夥伴！
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 狀態 A：尚未點擊配對按鈕 -->
+                <div id="match-idle-box" class="bg-white border-4 border-ink rounded-2xl p-6 text-center space-y-4 shadow-neo">
+                    <div class="text-4xl">🍲🤝🥬</div>
+                    <div class="space-y-1">
+                        <h3 class="font-black text-lg">目前線上共有 <span id="online-count" class="text-chili font-display text-xl">14</span> 位同款酸菜正在找飯友</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 font-medium">
+                            大家都一樣有點怕生、不想硬聊，只想安靜享受同一鍋酸菜料理！
+                        </p>
+                    </div>
+                    <button onclick="triggerSameRoleMatch()" class="neo-btn w-full sm:w-auto bg-chili text-white font-black text-base sm:text-lg px-8 py-4 rounded-2xl border-4 border-ink shadow-neo inline-flex items-center justify-center gap-2">
+                        <span>⚡ 立即匹配同款酸菜飯友</span>
+                    </button>
+                </div>
+
+                <!-- 狀態 B：雷達配對動畫中 -->
+                <div id="match-searching-box" class="hidden bg-white border-4 border-ink rounded-2xl p-8 text-center space-y-5 shadow-neo">
+                    <div class="relative w-24 h-24 mx-auto flex items-center justify-center">
+                        <div class="absolute inset-0 bg-pickled/30 rounded-full radar-ring"></div>
+                        <div class="relative w-16 h-16 bg-mustard border-4 border-ink rounded-full flex items-center justify-center text-3xl z-10">
+                            📡
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-lg">正在搜尋同頻率的「<span id="searching-role-name">酸菜</span>」...</h3>
+                        <p class="text-xs font-bold text-zinc-500 mt-1">比對社恐舒適圈 · 鎖定想吃的酸菜料理中</p>
+                    </div>
+                </div>
+
+                <!-- 狀態 C：配對成功！顯示同角色飯友卡片 -->
+                <div id="match-results-box" class="hidden space-y-4">
+                    <div class="bg-white border-2 border-ink rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-black text-pickledDark flex items-center gap-1.5">
+                            <span>✅ 配對成功！</span>
+                            <span>以下 3 位皆為「<span id="matched-badge-name"></span>」</span>
+                        </span>
+                        <button onclick="triggerSameRoleMatch()" class="text-xs font-black underline hover:text-chili">
+                            ↻ 換一批同款飯友
+                        </button>
+                    </div>
+
+                    <div id="matched-peers-grid" class="grid grid-cols-1 gap-4"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="border-t-4 border-ink bg-white py-5 px-4 mt-10">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-zinc-600">
+            <div>🥬 酸菜靈魂圖鑑｜專為 Z 世代打造的零壓力同溫層約飯企劃</div>
+            <div>同款酸菜才懂的默契 · 怕生也能快樂吃鍋</div>
+        </div>
+    </footer>
+
+    <!-- ==================== 彈窗 1：10種酸菜完整圖鑑 Modal ==================== -->
+    <div id="modal-encyclopedia" class="fixed inset-0 z-50 hidden bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-cream border-4 border-ink rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-neo-lg overflow-hidden">
+            <div class="bg-mustard border-b-4 border-ink px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">📖</span>
+                    <div>
+                        <h3 class="font-black text-lg sm:text-xl leading-none">10 大酸菜靈魂完整圖鑑</h3>
+                        <span class="text-[11px] font-bold text-zinc-800">點擊任意角色卡片，可即時預覽該角色的專屬主題背景色！</span>
+                    </div>
+                </div>
+                <button onclick="closeEncyclopedia()" class="w-9 h-9 bg-white border-2 border-ink rounded-xl font-black text-lg flex items-center justify-center hover:bg-chili hover:text-white transition-colors">
+                    ✕
+                </button>
+            </div>
+            <div id="encyclopedia-list" class="p-5 overflow-y-auto space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈窗 2：一鍵約吃酸菜無痛邀請 Modal ==================== -->
+    <div id="modal-invite" class="fixed inset-0 z-50 hidden bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-ink rounded-3xl max-w-md w-full overflow-hidden shadow-neo-lg">
+            <div class="bg-pickled text-white border-b-4 border-ink px-5 py-4 flex items-center justify-between">
+                <div class="font-black text-base flex items-center gap-2">
+                    <span>🍲 零尷尬約飯傳送門</span>
+                </div>
+                <button onclick="closeInviteModal()" class="w-8 h-8 bg-white text-ink border-2 border-ink rounded-lg font-black flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div class="flex items-center gap-3 bg-cream border-2 border-ink rounded-2xl p-3">
+                    <div id="invite-peer-avatar" class="w-12 h-12 rounded-xl bg-mustard border-2 border-ink flex items-center justify-center text-2xl font-black">
+                        🥬
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="invite-peer-name" class="font-black text-base">阿哲</span>
+                            <span id="invite-peer-role" class="text-[11px] font-black bg-mustard px-2 py-0.5 rounded-full border border-ink">同款酸菜</span>
+                        </div>
+                        <div id="invite-peer-loc" class="text-xs font-bold text-zinc-500">📍 台北中山 · 22歲</div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-black text-zinc-700 block">1. 選擇你們的「怕生舒適圈」模式：</label>
+                    <div class="grid grid-cols-1 gap-2" id="invite-mode-options">
+                        <button type="button" onclick="selectInviteMode(this, '靜音乾飯局：各自滑手機配酸菜料理，想聊再聊完全不勉強')" class="invite-mode-btn text-left text-xs font-bold p-3 rounded-xl border-2 border-ink bg-mustard/40">
+                            🤫 靜音乾飯局：各自滑手機配酸菜，想聊再聊不勉強
+                        </button>
+                        <button type="button" onclick="selectInviteMode(this, '45分鐘快閃鍋：吃完就各自回家充電，絕不拖泥帶水')" class="invite-mode-btn text-left text-xs font-bold p-3 rounded-xl border-2 border-ink bg-white hover:bg-cream">
+                            ⏱️ 45分鐘快閃鍋：吃完就各自回家充電，絕不拖戲
+                        </button>
+                        <button type="button" onclick="selectInviteMode(this, '耳機共享酸菜魚：各自戴一邊耳機聽歌吃鍋，不用硬講話')" class="invite-mode-btn text-left text-xs font-bold p-3 rounded-xl border-2 border-ink bg-white hover:bg-cream">
+                            🎧 耳機共享酸菜魚：各戴一邊耳機聽歌吃鍋，零壓力破冰
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-black text-zinc-700 block">2. 系統代寫破冰訊息（免動腦直接送）：</label>
+                    <textarea id="invite-message-box" rows="3" class="w-full text-xs sm:text-sm font-bold p-3 rounded-xl border-2 border-ink bg-cream focus:outline-none"></textarea>
+                </div>
+
+                <div id="invite-action-area">
+                    <button onclick="sendInviteAction()" class="neo-btn w-full bg-chili text-white font-black text-sm py-3.5 rounded-xl border-2 border-ink shadow-neo-sm">
+                        🚀 一鍵發送同款酸菜邀請
+                    </button>
+                </div>
+                <div id="invite-sent-banner" class="hidden bg-pickled/15 border-2 border-pickledDark text-pickledDark rounded-xl p-3 text-center text-xs font-black">
+                    🎉 邀請已送出！對方也是同款酸菜，收到通知後會直接回覆你約飯時間喔！
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 自訂 Toast 提示框 -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-mustard font-black text-xs sm:text-sm px-5 py-3 rounded-full border-2 border-mustard shadow-neo">
+        已複製到剪貼簿！
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 十個酸菜靈魂角色資料庫 (含專屬背景配色與潮玩公仔 SVG 插畫)
+        // ==========================================
+        const SAUERKRAUT_ROLES = [
+            {
+                id: 'golden',
+                code: '#01 脆度擔當',
+                name: '脆口黃金酸菜',
+                tagline: '「表面開朗好相處，內心小劇場已經演完八點檔」',
+                dish: '酸菜白肉鍋',
+                shyness: '★★★★☆ (80%)',
+                color: '#FACC15',
+                bgTheme: '#FEF9C3',
+                decoEmojis: ['✨', '🥬'],
+                tags: ['#慢熱型外向', '#小劇場富翁', '#需要暖機時間'],
+                desc: '你就像金黃爽脆的黃金酸菜，剛認識時總能維持禮貌微笑、接得住別人的梗，但其實回家後會瘋狂復盤「我剛剛那句話會不會太奇怪？」。你不討厭交朋友，只是需要遇到頻率對、不會過度熱情的同類，一起安靜涮肉就很幸福。',
+                tip: '找同樣是「脆口黃金酸菜」的人，你們會很有默契地輪流句點又輪流開話題，完全不累！',
+                icebreakers: [
+                    '你也測出脆口黃金酸菜！我剛剛還在猶豫要不要按配對，還好按了（擦汗）',
+                    '我們去吃酸菜白肉鍋吧，我可以負責顧火候，你負責安靜吃肉就好！'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#FEF08A" stroke="#18181B" stroke-width="5"/>
+                    <path d="M44 92 C44 52, 136 52, 136 92" fill="none" stroke="#18181B" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="36" y="78" width="14" height="32" rx="7" fill="#38BDF8" stroke="#18181B" stroke-width="4"/>
+                    <rect x="130" y="78" width="14" height="32" rx="7" fill="#38BDF8" stroke="#18181B" stroke-width="4"/>
+                    <path d="M48 106 C42 66, 76 48, 90 70 C104 48, 138 66, 132 106 C126 134, 54 134, 48 106 Z" fill="#FACC15" stroke="#18181B" stroke-width="5" stroke-linejoin="round"/>
+                    <circle cx="74" cy="94" r="5" fill="#18181B"/><circle cx="106" cy="94" r="5" fill="#18181B"/>
+                    <circle cx="76" cy="92" r="1.8" fill="#FFF"/><circle cx="108" cy="92" r="1.8" fill="#FFF"/>
+                    <ellipse cx="64" cy="102" rx="6" ry="3.5" fill="#FB7185" opacity="0.75"/>
+                    <ellipse cx="116" cy="102" rx="6" ry="3.5" fill="#FB7185" opacity="0.75"/>
+                    <path d="M82 106 Q90 114 98 106" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="122" y="106" width="22" height="28" rx="5" fill="#FFF" stroke="#18181B" stroke-width="3.5"/>
+                    <line x1="133" y1="106" x2="140" y2="92" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'laotan',
+                code: '#02 爆辣燃燒',
+                name: '爆辣老壇酸菜',
+                tagline: '「社交電池只有 10%，遇到對頻的人卻能聊到店家打烊」',
+                dish: '老壇酸菜魚',
+                shyness: '★★★★☆ (85%)',
+                color: '#EF4444',
+                bgTheme: '#FEE2E2',
+                decoEmojis: ['🌶️', '🔥'],
+                tags: ['#省電模式常駐', '#熟了變話癆', '#重口味靈魂'],
+                desc: '平時在陌生人面前像一壇密封的老壇酸菜，安靜、高冷、生人勿近，其實是因為懶得應付無效社交。一旦遇到懂你怪梗的同類，你的靈魂就會像滾燙辣油潑在花椒上瞬間沸騰，從宇宙奧秘聊到超商微波食品評比！',
+                tip: '不用勉強自己跟不熟的人社交，把電量留給同樣是「爆辣老壇」的靈魂伴侶。',
+                icebreakers: [
+                    '同為老壇酸菜！我的社交電量目前剩 12%，剛好夠跟同類吃一盆酸菜魚。',
+                    '你吃酸菜魚會把裡面的寬粉跟酸菜全部撈光嗎？這對我很重要！'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#FECACA" stroke="#18181B" stroke-width="5"/>
+                    <path d="M52 118 L42 68 L68 82 L90 46 L112 82 L138 68 L128 118 Z" fill="#F97316" stroke="#18181B" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M56 122 C50 86, 70 72, 90 72 C110 72, 130 86, 124 122 Z" fill="#EF4444" stroke="#18181B" stroke-width="5"/>
+                    <path d="M86 72 C84 54, 98 44, 108 50 C102 60, 96 68, 94 73 Z" fill="#22C55E" stroke="#18181B" stroke-width="3.5"/>
+                    <polygon points="58,88 86,92 82,106 60,104" fill="#18181B"/>
+                    <polygon points="122,88 94,92 98,106 120,104" fill="#18181B"/>
+                    <line x1="85" y1="95" x2="95" y2="95" stroke="#18181B" stroke-width="4"/>
+                    <path d="M82 115 Q90 109 98 115" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'hakka',
+                code: '#03 溫潤治癒',
+                name: '溫潤客家福菜',
+                tagline: '「佛系隨和傾聽者，最怕空氣突然安靜但又不敢破冰」',
+                dish: '福菜肉片湯',
+                shyness: '★★★★★ (90%)',
+                color: '#84CC16',
+                bgTheme: '#ECFCCB',
+                decoEmojis: ['🍵', '🌿'],
+                tags: ['#和平主義者', '#點頭微笑機器', '#極度怕尷尬'],
+                desc: '經過陽光日曬與時間沉澱的客家福菜，性格溫和、不具攻擊性，是朋友圈裡最舒服的存在。你很想認識新朋友，但每次開口前都會猶豫三秒，結果話題就被別人接走了。你最適合跟同樣溫柔不搶話的福菜夥伴待在一起！',
+                tip: '跟同款福菜吃飯完全不會有壓迫感，就算兩個人安靜喝湯十分鐘也覺得超療癒。',
+                icebreakers: [
+                    '嗨同款福菜～我超不會開話題的，我們可以直接約喝福菜肉片湯嗎（雙手合十）',
+                    '終於找到一樣怕尷尬的人了！我們可以事先約好各自帶耳機或看劇吃飯也沒關係～'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#D9F99D" stroke="#18181B" stroke-width="5"/>
+                    <path d="M48 114 C52 142, 128 142, 132 114 Z" fill="#FEFCE8" stroke="#18181B" stroke-width="5"/>
+                    <ellipse cx="90" cy="95" rx="42" ry="34" fill="#84CC16" stroke="#18181B" stroke-width="5"/>
+                    <path d="M90 61 C84 44, 70 46, 76 58 C82 62, 88 62, 90 61 Z" fill="#4D7C0F" stroke="#18181B" stroke-width="3.5"/>
+                    <path d="M90 61 C96 44, 110 46, 104 58 C98 62, 92 62, 90 61 Z" fill="#65A30D" stroke="#18181B" stroke-width="3.5"/>
+                    <path d="M70 92 Q76 84 82 92" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M98 92 Q104 84 110 92" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                    <ellipse cx="66" cy="99" rx="5" ry="3" fill="#F43F5E" opacity="0.6"/>
+                    <ellipse cx="114" cy="99" rx="5" ry="3" fill="#F43F5E" opacity="0.6"/>
+                    <rect x="78" y="108" width="24" height="20" rx="5" fill="#FACC15" stroke="#18181B" stroke-width="3.5"/>
+                </svg>`
+            },
+            {
+                id: 'artisan',
+                code: '#04 怪奇文青',
+                name: '秘製發酵酸高麗',
+                tagline: '「腦洞開到外太空，討厭多人社交但熱愛一對一深度對談」',
+                dish: '酸高麗菜炒五花',
+                shyness: '★★★★☆ (78%)',
+                color: '#A78BFA',
+                bgTheme: '#EDE9FE',
+                decoEmojis: ['🔮', '🧪'],
+                tags: ['#一對一限定', '#冷知識百科', '#拒絕表面寒暄'],
+                desc: '你討厭「你住哪、做什麼工作」這種制式身家調查，這會讓你瞬間想逃離現場。像費工費時的秘製酸高麗，你有著獨特的觀察視角與微小堅持，只要有人願意跟你聊奇怪的話題，你就能瞬間打開心房。',
+                tip: '跳過無聊的自我介紹，直接問對方「你覺得酸菜算不算一種蔬菜殭屍？」就能開啟神交。',
+                icebreakers: [
+                    '同款酸高麗！我們跳過無聊寒暄吧，你最近看過最怪的一部片或迷因是什麼？',
+                    '聽說酸高麗菜炒五花超下飯，想找一個不用聊工作與科系的夥伴一起去吃！'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#DDD6FE" stroke="#18181B" stroke-width="5"/>
+                    <rect x="52" y="68" width="76" height="62" rx="30" fill="#A78BFA" stroke="#18181B" stroke-width="5"/>
+                    <path d="M56 72 L90 32 L124 72 Z" fill="#6D28D9" stroke="#18181B" stroke-width="4.5" stroke-linejoin="round"/>
+                    <circle cx="75" cy="96" r="11" fill="#FFF" stroke="#18181B" stroke-width="4"/>
+                    <circle cx="105" cy="96" r="11" fill="#FFF" stroke="#18181B" stroke-width="4"/>
+                    <line x1="86" y1="96" x2="94" y2="96" stroke="#18181B" stroke-width="4"/>
+                    <circle cx="75" cy="96" r="3.5" fill="#18181B"/><circle cx="105" cy="96" r="3.5" fill="#18181B"/>
+                    <path d="M84 114 Q90 118 96 114" fill="none" stroke="#18181B" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="136" cy="116" r="14" fill="#A3E635" stroke="#18181B" stroke-width="3.5"/>
+                </svg>`
+            },
+            {
+                id: 'taiwanese',
+                code: '#05 爽口解膩',
+                name: '爽口台式泡菜',
+                tagline: '「看似隨和好約，其實回家需要躺平三天才能恢復能量」',
+                dish: '酥炸臭豆腐配台式泡菜',
+                shyness: '★★★☆☆ (72%)',
+                color: '#38BDF8',
+                bgTheme: '#E0F2FE',
+                decoEmojis: ['🧊', '✌️'],
+                tags: ['#外向型社恐', '#最佳配角體質', '#獨處成癮'],
+                desc: '酸甜清脆的台式泡菜，跟誰搭在一起都不突兀，是大家眼中的「好相處代表」。但只有你自己知道，每次聚會結束回家的路上，你的靈魂都已經掏空一半，必須獨自滑手機放空才能回血。',
+                tip: '找同樣是台式泡菜的人，約吃一份臭豆腐 40 分鐘快閃局，剛剛好的社交距離最完美！',
+                icebreakers: [
+                    '同為台式泡菜！你吃臭豆腐是「泡菜塞進洞裡派」還是「分開夾著吃派」？',
+                    '我們來約個 45 分鐘臭豆腐快閃局吧，吃完各自回家躺平充電，完全零壓力！'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#BAE6FD" stroke="#18181B" stroke-width="5"/>
+                    <path d="M48 104 Q90 44 132 104 Q122 134 58 134 Z" fill="#38BDF8" stroke="#18181B" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M56 76 Q90 54 124 76 L134 84 L46 84 Z" fill="#FACC15" stroke="#18181B" stroke-width="4"/>
+                    <circle cx="74" cy="98" r="5" fill="#18181B"/><circle cx="106" cy="98" r="5" fill="#18181B"/>
+                    <path d="M83 114 Q90 122 97 114" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="136" cy="108" r="12" fill="#FEF08A" stroke="#18181B" stroke-width="3.5"/>
+                    <line x1="132" y1="98" x2="128" y2="84" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="139" y1="98" x2="144" y2="84" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'dongbei',
+                code: '#06 暖心大鍋',
+                name: '濃郁東北酸菜',
+                tagline: '「嘴上說著我超社恐，但只要熟了就會把你當自己人照顧」',
+                dish: '東北酸菜燉粉條',
+                shyness: '★★★☆☆ (68%)',
+                color: '#FB923C',
+                bgTheme: '#FFEDD5',
+                decoEmojis: ['🍲', '🥢'],
+                tags: ['#外冷內熱', '#隱藏版照顧狂', '#重情義吃貨'],
+                desc: '剛見面時會因為怕生而顯得有點拘謹、話不多，但其實你內心超溫暖！只要確認對方是友善的同類，你就會主動幫忙拿餐具、分食粉條，讓人覺得跟你一起吃飯特別有安全感。',
+                tip: '兩個東北酸菜湊在一起，最後一定會變成「互相幫對方夾菜」的溫馨畫面。',
+                icebreakers: [
+                    '同款東北酸菜報到！我雖然有點怕生，但我超會煮火鍋跟分粉條，一起去吃嗎？',
+                    '天氣變涼就該吃東北酸菜白肉鍋！要不要一起去，不用怕冷場我們專心吃肉～'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#FED7AA" stroke="#18181B" stroke-width="5"/>
+                    <circle cx="44" cy="90" r="14" fill="#FFF" stroke="#18181B" stroke-width="4.5"/>
+                    <circle cx="136" cy="90" r="14" fill="#FFF" stroke="#18181B" stroke-width="4.5"/>
+                    <rect x="48" y="60" width="84" height="72" rx="26" fill="#FB923C" stroke="#18181B" stroke-width="5"/>
+                    <circle cx="74" cy="94" r="5" fill="#18181B"/><circle cx="106" cy="94" r="5" fill="#18181B"/>
+                    <path d="M78 109 Q90 120 102 109" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'meigan',
+                code: '#07 傲嬌慢熟',
+                name: '傲嬌梅乾菜',
+                tagline: '「嘴硬心軟慢熟派，需要小火慢燉才會釋放隱藏版溫柔」',
+                dish: '梅乾扣肉刈包',
+                shyness: '★★★★★ (92%)',
+                color: '#D97706',
+                bgTheme: '#FEF3C7',
+                decoEmojis: ['🥯', '🐱'],
+                tags: ['#慢熟天花板', '#口嫌體正直', '#細水長流型'],
+                desc: '你就像經過反覆曬乾蒸煮的梅乾菜，外表看起來有點酷、有點距離感，甚至常被誤會很難聊。其實你只是慢熱到極點，一旦熬過前面 20 分鐘的尷尬期，你的幽默感跟貼心就會像梅乾香氣一樣撲鼻而來！',
+                tip: '既然大家都是傲嬌梅乾菜，就大方承認「對，我現在有點緊張」，反而一秒破冰！',
+                icebreakers: [
+                    '同為傲嬌梅乾菜！先自首我前 15 分鐘可能會像木頭一樣緊張，你不介意的話我們去吃梅乾扣肉！',
+                    '終於遇到同類了（推眼鏡）我其實很想認識新朋友，只是臉比較臭而已，一起吃飯嗎？'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#FDE68A" stroke="#18181B" stroke-width="5"/>
+                    <polygon points="56,74 62,44 82,66" fill="#92400E" stroke="#18181B" stroke-width="4.5" stroke-linejoin="round"/>
+                    <polygon points="124,74 118,44 98,66" fill="#92400E" stroke="#18181B" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M46 116 C40 68, 68 56, 90 68 C112 56, 140 68, 134 116 Z" fill="#D97706" stroke="#18181B" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M66 90 L80 94" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M114 90 L100 94" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="74" cy="100" r="4" fill="#18181B"/><circle cx="106" cy="100" r="4" fill="#18181B"/>
+                    <path d="M84 112 Q90 108 96 112" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'lemon',
+                code: '#08 跳躍腦洞',
+                name: '獵奇檸檬酸菜',
+                tagline: '「報名聚會時衝勁十足，出門前一小時卻瘋狂想找藉口取消」',
+                dish: '泰式檸檬酸菜蒸魚',
+                shyness: '★★★★☆ (84%)',
+                color: '#A3E635',
+                bgTheme: '#F7FEE7',
+                decoEmojis: ['🍋', '⭐'],
+                tags: ['#出門前想取消症候群', '#三分鐘熱度', '#清新怪奇派'],
+                desc: '你的靈魂帶著檸檬的清新酸爽，對新鮮事物充滿好奇心，常在半夜突然熱血想認識新朋友。但到了約定當天，你的社恐小惡魔就會開始作祟：「在家躺著不香嗎？」你需要一個同樣懂這種掙扎的夥伴互相打氣！',
+                tip: '跟同款檸檬酸菜約會，可以約定「出門前 1 小時互相傳一張出門照」防止彼此臨時退縮！',
+                icebreakers: [
+                    '同為獵奇檸檬酸菜！我發誓這次約吃檸檬酸菜魚我絕對不會在出門前臨時裝病（大概）！',
+                    '好想吃酸辣開胃的泰式檸檬酸菜蒸魚！我們約個交通超方便的地方，降低出門門檻吧～'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#ECFCCB" stroke="#18181B" stroke-width="5"/>
+                    <path d="M62 66 A30 30 0 0 1 118 66 Z" fill="#FACC15" stroke="#18181B" stroke-width="4.5"/>
+                    <ellipse cx="90" cy="98" rx="48" ry="34" fill="#BEF264" stroke="#18181B" stroke-width="5"/>
+                    <polygon points="74,82 77,90 85,90 79,95 81,103 74,98 67,103 69,95 63,90 71,90" fill="#FACC15" stroke="#18181B" stroke-width="3"/>
+                    <polygon points="106,82 109,90 117,90 111,95 113,103 106,98 99,103 101,95 95,90 103,90" fill="#FACC15" stroke="#18181B" stroke-width="3"/>
+                    <path d="M82 112 Q90 120 98 112" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'zen',
+                code: '#09 情緒穩定',
+                name: '佛系酸菜心',
+                tagline: '「情緒穩定天花板，吃飯只要有人負責決定餐廳就給 100 分」',
+                dish: '酸菜心炒牛肉',
+                shyness: '★★★★☆ (76%)',
+                color: '#34D399',
+                bgTheme: '#D1FAE5',
+                decoEmojis: ['🍀', '🧘'],
+                tags: ['#隨遇而安', '#選擇困難末期', '#高配合度吃貨'],
+                desc: '你就像最嫩、最不嗆口的酸菜心，幾乎沒有脾氣，也很少陷入無謂的焦慮。你不是不想交朋友，只是懶得費心規劃行程。只要有人能跟你一起平靜地吃頓飯、不強迫你發表長篇大論，你就會覺得世界很美好。',
+                tip: '兩顆佛系酸菜心碰頭，只要交給系統直接決定餐廳，就能開啟最無痛的快樂晚餐！',
+                icebreakers: [
+                    '同款佛系酸菜心！我完全沒有選擇堅持，你挑餐廳或我挑都可以，只要有酸菜心炒牛肉就好！',
+                    '終於找到情緒一樣穩定的同類了～我們可以安安靜靜吃一頓晚餐，絕對不強迫聊天！'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#A7F3D0" stroke="#18181B" stroke-width="5"/>
+                    <ellipse cx="90" cy="134" rx="50" ry="12" fill="#10B981" stroke="#18181B" stroke-width="4"/>
+                    <ellipse cx="90" cy="44" rx="22" ry="6" fill="none" stroke="#FACC15" stroke-width="4.5"/>
+                    <path d="M90 52 C118 52, 128 88, 114 118 C103 132, 77 132, 66 118 C52 88, 62 52, 90 52 Z" fill="#34D399" stroke="#18181B" stroke-width="5"/>
+                    <line x1="68" y1="92" x2="80" y2="92" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="100" y1="92" x2="112" y2="92" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M84 107 Q90 111 96 107" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'midnight',
+                code: '#10 深夜限定',
+                name: '暗黑深夜酸菜',
+                tagline: '「白天社恐省電王，過了晚上十點話匣子與食慾同時全開」',
+                dish: '紅燒牛肉麵加爆酸菜',
+                shyness: '★★★★★ (88%)',
+                color: '#818CF8',
+                bgTheme: '#E0E7FF',
+                decoEmojis: ['🌙', '🍜'],
+                tags: ['#夜貓子屬性', '#牛肉麵酸菜狂魔', '#深夜哲學家'],
+                desc: '太陽底下的社交對你來說太刺眼了！你白天總是戴著耳機低調移動，但一到夜晚就彷彿獲得新生。你最懂在牛肉麵裡免費狂加兩大匙酸菜的快樂，也最適合跟同樣晚睡的夜貓同類約宵夜場！',
+                tip: '不用約什麼陽光早午餐了，直接跟同款深夜酸菜約晚上八點後的牛肉麵攤最對味！',
+                icebreakers: [
+                    '同款深夜酸菜！白天社交好累，要不要晚上去吃紅燒牛肉麵，我們比賽誰加的酸菜比較多？',
+                    '夜貓子同類相認！晚上才是我們的黃金社交時間，一起去嗑碗加爆酸菜的牛肉麵吧～'
+                ],
+                svg: `<svg viewBox="0 0 180 180" class="w-full h-full">
+                    <circle cx="90" cy="90" r="76" fill="#312E81" stroke="#18181B" stroke-width="5"/>
+                    <circle cx="52" cy="56" r="3" fill="#FDE047"/>
+                    <circle cx="132" cy="64" r="3.5" fill="#FDE047"/>
+                    <path d="M56 112 C48 76, 78 56, 104 68 C124 76, 126 112, 112 126 C96 138, 64 134, 56 112 Z" fill="#FACC15" stroke="#18181B" stroke-width="5"/>
+                    <path d="M118 36 C110 44, 112 56, 122 60 C114 60, 106 54, 108 44 C109 38, 114 36, 118 36 Z" fill="#FDE047" stroke="#18181B" stroke-width="2.5"/>
+                    <circle cx="76" cy="96" r="5" fill="#18181B"/><circle cx="102" cy="96" r="5" fill="#18181B"/>
+                    <circle cx="78" cy="94" r="1.8" fill="#FFF"/><circle cx="104" cy="94" r="1.8" fill="#FFF"/>
+                    <path d="M83 110 Q90 116 97 110" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M128 112 C128 98, 148 98, 148 112 L148 128 L143 124 L138 128 L133 124 L128 128 Z" fill="#FFF" stroke="#18181B" stroke-width="3"/>
+                </svg>`
+            }
+        ];
+
+        // ==========================================
+        // 2. 十五道 Z 世代社恐與吃貨情境測驗題目 (15 Questions)
+        // ==========================================
+        const QUIZ_QUESTIONS = [
+            {
+                tag: '情境 #01｜聚會前夕',
+                icon: '📩',
+                bgTint: '#FFFDF2',
+                title: '朋友突然傳訊說「今晚多帶一個你不認識的新朋友一起吃飯」，你的第一反應是？',
+                options: [
+                    { text: '表面回「好呀歡迎！」，內心開始預演 10 種自我介紹跟話題', scores: { E: 1, A: 0, C: 2, N: 0 } },
+                    { text: '社交電池瞬間剩 5%，開始思考現在裝肚子痛還來不來得及', scores: { E: -2, A: 0, C: -2, N: 1 } },
+                    { text: '沒差呀，反正我負責低頭專心吃飯、偶爾點頭微笑就好', scores: { E: -1, A: -2, C: 0, N: -1 } },
+                    { text: '有點好奇對方是什麼怪咖，如果頻率對的話一對一聊好像不錯', scores: { E: 0, A: 1, C: 0, N: 2 } }
+                ]
+            },
+            {
+                tag: '情境 #02｜IG 限動社交',
+                icon: '📱',
+                bgTint: '#FEFCE8',
+                title: '剛認識的新朋友回覆了你的 IG 限時動態，但只回了一個「哈哈真的😂」，你會？',
+                options: [
+                    { text: '按一個愛心表情符號當作禮貌句點，既不失禮也不用硬接話', scores: { E: -1, A: -2, C: 1, N: 0 } },
+                    { text: '瘋狂思考「他是不是想跟我聊天？我該不該開新話題？」想了半小時', scores: { E: -1, A: 0, C: -2, N: 0 } },
+                    { text: '順勢丟一張更荒謬的迷因圖過去，測試對方的幽默感頻率', scores: { E: 1, A: 2, C: 0, N: 2 } },
+                    { text: '趁機回問：「對了你吃過那間超有名的酸菜魚嗎？」直接轉進美食局', scores: { E: 2, A: 1, C: 2, N: -1 } }
+                ]
+            },
+            {
+                tag: '情境 #03｜火鍋桌上',
+                icon: '🍲',
+                bgTint: '#FEF9C3',
+                title: '跟剛認識的新朋友去吃酸菜火鍋，鍋子滾了但沒人動筷子，你會？',
+                options: [
+                    { text: '打破沉默：「那個⋯⋯肉好像熟了，大家先夾！」（講完耳根微紅）', scores: { E: 1, A: 0, C: 2, N: -1 } },
+                    { text: '默默拿起公筷幫大家把酸菜跟肉片分好，用行動代替說話', scores: { E: 1, A: 1, C: 1, N: -2 } },
+                    { text: '繼續假裝認真滑手機看醬料教學，等別人先開動我再跟上', scores: { E: -2, A: -1, C: -2, N: 0 } },
+                    { text: '突然拋出一句冷知識：「你們知道酸菜發酵其實跟益生菌有關嗎？」', scores: { E: 0, A: 1, C: 0, N: 2 } }
+                ]
+            },
+            {
+                tag: '情境 #04｜出門前一小時',
+                icon: '🚪',
+                bgTint: '#F7FEE7',
+                title: '距離約好出門吃飯還有 1 小時，你已經穿好衣服坐在床邊，這時心裡在想？',
+                options: [
+                    { text: '「好想瞬移到餐廳吃完直接瞬移回家喔⋯⋯」但還是會準時出門', scores: { E: -1, A: 0, C: -1, N: 1 } },
+                    { text: '在腦中複習等一下萬一冷場時要聊的三個安全話題', scores: { E: 0, A: 0, C: -2, N: 0 } },
+                    { text: '打開 Google Maps 確認餐廳附近有沒有好逛的店，準備充足', scores: { E: 2, A: 0, C: 2, N: -1 } },
+                    { text: '戴上降噪耳機聽歌進入放空模式，把社交電量省到進餐廳那一刻', scores: { E: -2, A: -1, C: 0, N: 1 } }
+                ]
+            },
+            {
+                tag: '情境 #05｜菜單選擇',
+                icon: '🌶️',
+                bgTint: '#FEE2E2',
+                title: '走進一間主打酸菜料理的餐廳，你最想點哪一種口味衝擊？',
+                options: [
+                    { text: '又麻又辣、花椒香氣炸裂的「重慶老壇酸菜魚」', scores: { E: 0, A: 3, C: 1, N: 1 } },
+                    { text: '酸甜清爽、喀滋作響超解膩的「台式泡菜 / 黃金酸菜」', scores: { E: 2, A: -1, C: 2, N: -1 } },
+                    { text: '溫潤甘醇、喝一口胃都暖起來的「客家福菜 / 東北酸菜鍋」', scores: { E: 0, A: -2, C: 0, N: -2 } },
+                    { text: '酸香開胃、帶點異國果香的「泰式檸檬酸菜蒸魚」', scores: { E: 1, A: 1, C: -1, N: 2 } }
+                ]
+            },
+            {
+                tag: '情境 #06｜陌生群組',
+                icon: '💬',
+                bgTint: '#EDE9FE',
+                title: '你被拉進一個 6 人「週末吃鍋約伴群組」，裡面大家正在熱烈刷貼圖，你會？',
+                options: [
+                    { text: '潛水觀察 10 分鐘，等風頭過了再默默傳一張「+1 謝謝主揪」', scores: { E: -2, A: -1, C: -1, N: 0 } },
+                    { text: '雖然有點害羞，但還是禮貌傳個「大家好！請多指教🙇」', scores: { E: 1, A: -1, C: 1, N: -1 } },
+                    { text: '直接貼出餐廳菜單連結：「這家的酸菜跟白肉看起來超頂！」', scores: { E: 2, A: 1, C: 2, N: -1 } },
+                    { text: '只敢私訊拉你進群的朋友：「裡面有跟我一樣怕生的人嗎？」', scores: { E: -2, A: 0, C: -2, N: 1 } }
+                ]
+            },
+            {
+                tag: '情境 #07｜聊天節奏',
+                icon: '🎧',
+                bgTint: '#E0F2FE',
+                title: '跟剛配對到的新飯友吃飯，你最理想的「無壓力相處模式」是？',
+                options: [
+                    { text: '各自滑手機配飯也沒關係，看到好笑的再分享給對方看', scores: { E: -1, A: -2, C: 1, N: 0 } },
+                    { text: '不用聊身家調查，直接聊彼此最近在迷什麼怪東西或吐槽日常', scores: { E: 1, A: 2, C: 0, N: 2 } },
+                    { text: '先說好「吃 45 分鐘就解散」，有明確結束時間我會自在很多', scores: { E: 0, A: -1, C: 2, N: 0 } },
+                    { text: '剛開始我可能像木頭，希望對方能給我一點時間慢慢暖機', scores: { E: -2, A: 0, C: -2, N: 0 } }
+                ]
+            },
+            {
+                tag: '情境 #08｜牛肉麵靈魂',
+                icon: '🍜',
+                bgTint: '#FFEDD5',
+                title: '去吃紅燒牛肉麵，看到桌上有一大盆免費自取的酸菜，你會？',
+                options: [
+                    { text: '毫不客氣先夾兩大匙蓋滿麵碗，酸菜才是本體！', scores: { E: 0, A: 2, C: 1, N: 2 } },
+                    { text: '先喝一口原味湯頭，吃到一半再加一小匙轉換口味', scores: { E: 1, A: -1, C: 1, N: -1 } },
+                    { text: '想夾但怕夾太多被老闆看，默默夾了剛好一口的份量', scores: { E: -2, A: -1, C: -2, N: 0 } },
+                    { text: '問同桌的朋友要不要，順便幫對方也夾一碟過去', scores: { E: 2, A: 0, C: 1, N: -2 } }
+                ]
+            },
+            {
+                tag: '情境 #09｜點餐選擇困難',
+                icon: '📋',
+                bgTint: '#D1FAE5',
+                title: '面對滿滿兩頁的酸菜料理菜單，新朋友問你「你想吃什麼？」，你的內心戲是？',
+                options: [
+                    { text: '「我都行！你決定就好！」（真心不挑食，有人決定最幸福）', scores: { E: 0, A: -2, C: 1, N: -1 } },
+                    { text: '其實超想吃某一道，但怕對方不吃辣所以先問：「你敢吃辣嗎？」', scores: { E: 1, A: 0, C: -1, N: -1 } },
+                    { text: '快速掃描出 2 道招牌菜直接提案：「我們點這個跟那個分食？」', scores: { E: 2, A: 1, C: 2, N: 0 } },
+                    { text: '指著菜單上名字最奇怪的一道菜：「這個聽起來好酷，敢不敢試？」', scores: { E: 0, A: 2, C: -1, N: 2 } }
+                ]
+            },
+            {
+                tag: '情境 #10｜社交充電',
+                icon: '🔋',
+                bgTint: '#FEF9C3',
+                title: '好不容易結束一場 3 小時的社交飯局，回到家關上門的那一刻你會？',
+                options: [
+                    { text: '直接大字型躺在床上放空 30 分鐘，一句話都不想講', scores: { E: 1, A: -1, C: 1, N: -1 } },
+                    { text: '開始瘋狂回想剛剛某句話是不是講太快、對方會不會誤會', scores: { E: -1, A: 0, C: -2, N: 0 } },
+                    { text: '覺得意猶未盡，半夜傳迷因或長文給剛剛聊得來的那個人', scores: { E: 2, A: 2, C: 0, N: 2 } },
+                    { text: '泡杯茶刷個劇，完全不糾結，今天有吃到美食就給 100 分', scores: { E: -1, A: -2, C: 0, N: -1 } }
+                ]
+            },
+            {
+                tag: '情境 #11｜作息時間',
+                icon: '🌙',
+                bgTint: '#E0E7FF',
+                title: '一天當中，你的靈魂與社交戰鬥力什麼時候最高？',
+                options: [
+                    { text: '晚上 10 點過後！白天像行屍走肉，深夜才是我的主場', scores: { E: -1, A: 1, C: -1, N: 3 } },
+                    { text: '傍晚晚餐時段，忙完一天的事剛好配頓熱騰騰的美食', scores: { E: 1, A: 0, C: 1, N: -1 } },
+                    { text: '看心情隨機充電，有時突然很熱血、下一秒又想躲回被窩', scores: { E: 0, A: 1, C: -2, N: 1 } },
+                    { text: '只要不用早起、不用趕時間，任何時候我都很隨和', scores: { E: 0, A: -2, C: 0, N: -1 } }
+                ]
+            },
+            {
+                tag: '情境 #12｜結帳時刻',
+                icon: '💸',
+                bgTint: '#ECFCCB',
+                title: '吃完飯準備結帳 AA 制，服務生站在櫃檯前，你通常會怎麼處理？',
+                options: [
+                    { text: '「我先刷卡！等一下傳 LINE Pay 連結給大家就好～」', scores: { E: 2, A: 0, C: 2, N: -1 } },
+                    { text: '默默掏出剛剛好算好的百元鈔跟零錢遞給負責結帳的人', scores: { E: -1, A: -1, C: 0, N: -1 } },
+                    { text: '在心裡暗自祈禱千萬不要讓我算大家的零頭，數學會當機', scores: { E: -2, A: 0, C: -2, N: 0 } },
+                    { text: '「這餐我請飲料或小菜吧，下次換你約我吃別間！」', scores: { E: 1, A: 1, C: 1, N: 0 } }
+                ]
+            },
+            {
+                tag: '情境 #13｜路上巧遇',
+                icon: '👀',
+                bgTint: '#FEF3C7',
+                title: '走在捷運站或超商，遠遠看到一個「只吃過一次飯的點頭之交」，你會？',
+                options: [
+                    { text: '假裝低頭認真看手機導航，順勢轉進旁邊的貨架躲避視線', scores: { E: -2, A: 0, C: -2, N: 0 } },
+                    { text: '對到眼就禮貌點頭微笑揮揮手，快速走過去不強迫寒暄', scores: { E: 0, A: -1, C: 2, N: -1 } },
+                    { text: '主動走過去拍一下肩膀：「欸好巧！你也在這附近嗎？」', scores: { E: 2, A: 1, C: 1, N: 0 } },
+                    { text: '等走過頭之後才傳訊息給他：「我剛剛好像在超商看到你！」', scores: { E: -1, A: 0, C: -1, N: 2 } }
+                ]
+            },
+            {
+                tag: '情境 #14｜訊息回覆',
+                icon: '⚡',
+                bgTint: '#FEE2E2',
+                title: '新認識的朋友傳訊息約你「週末要不要一起去吃酸菜料理？」，你會？',
+                options: [
+                    { text: '內心小鹿亂撞＋社恐發作，盯著螢幕想了 10 分鐘才回「好呀！」', scores: { E: -1, A: 0, C: -2, N: 0 } },
+                    { text: '秒回「走啊！你想吃哪間？你決定我都行！」', scores: { E: 1, A: -2, C: 2, N: -1 } },
+                    { text: '立刻甩出 3 家口袋名單＋評價截圖，進入認真研究模式', scores: { E: 2, A: 1, C: 2, N: 0 } },
+                    { text: '回「可以！但我們可以約晚上嗎，我白天還沒醒（笑）」', scores: { E: 0, A: 1, C: 0, N: 2 } }
+                ]
+            },
+            {
+                tag: '情境 #15｜同類吸引力',
+                icon: '🤝',
+                bgTint: '#FFFDF2',
+                title: '最後一題！你最希望配對到的「同款酸菜飯友」具備哪種特質？',
+                options: [
+                    { text: '跟我一樣有點怕生、不愛硬聊，安靜吃飯也不會覺得尷尬', scores: { E: -2, A: -1, C: -1, N: 0 } },
+                    { text: '表面冷靜但內心超有梗，熟了之後可以一起大笑吐槽', scores: { E: 1, A: 2, C: 0, N: 1 } },
+                    { text: '情緒穩定又好相處，不用猜心思、吃什麼都很開心', scores: { E: 1, A: -2, C: 1, N: -2 } },
+                    { text: '腦迴路跟我一樣奇特，半夜也能聊外星人或美食哲學', scores: { E: 0, A: 1, C: -1, N: 3 } }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. 模擬 Z 世代用戶資料庫
+        // ==========================================
+        const MOCK_PEER_PROFILES = [
+            { nickname: '阿哲', age: 22, area: '台北中山', status: '剛剛完成測驗', bio: '不喜歡制式自我介紹，我們可以一邊涮肉一邊安靜看菜單就好。' },
+            { nickname: 'Mina', age: 21, area: '新北板橋', status: '正在找晚餐飯友', bio: '社交電池常駐 15%，但遇到同款酸菜願意把電量全開！' },
+            { nickname: '小宇', age: 24, area: '台中西區', status: '線上待機中', bio: '吃飯絕不滑手機冷落人，但也不會逼你找話題，舒適圈第一名。' },
+            { nickname: '柚子', age: 20, area: '台南中西區', status: '剛測出同角色', bio: '超想吃酸菜料理但一個人點不了大鍋，求同頻率夥伴一起分食！' },
+            { nickname: 'Kiki', age: 23, area: '高雄左營', status: '剛剛完成測驗', bio: '前 10 分鐘可能會害羞微笑，熟了之後可以跟你聊兩小時迷因。' },
+            { nickname: '阿凱', age: 25, area: '新竹東區', status: '晚餐徵人中', bio: '工程師日常極度社恐，只想找同款酸菜安安靜靜享受美食。' },
+            { nickname: '朵拉', age: 22, area: '台北大安', status: '線上待機中', bio: '出門前雖然會緊張，但我發誓絕對不會放鴿子！一起去吃酸菜吧～' },
+            { nickname: 'Leo', age: 23, area: '桃園中壢', status: '剛測出同角色', bio: '把酸菜當成主食在吃的人類，求同類相認！' }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+        let currentResultRole = null;
+        let selectedPeerForInvite = null;
+
+        function setDynamicBackground(bgColorHex, emojis = ['🥬', '🍲']) {
+            const body = document.getElementById('app-body');
+            body.style.backgroundColor = bgColorHex;
+            if (emojis && emojis.length >= 2) {
+                document.getElementById('bg-deco-1').textContent = emojis[0];
+                document.getElementById('bg-deco-2').textContent = emojis[1];
+            }
+        }
+
+        function showView(viewId) {
+            ['view-home', 'view-quiz', 'view-loading', 'view-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            // 清除網址列參數
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('role');
+                window.history.replaceState({}, '', url.pathname);
+            } catch (e) {}
+            setDynamicBackground('#FFFDF2', ['🥬', '🍲']);
+            showView('view-home');
+        }
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+            showView('view-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = QUIZ_QUESTIONS[currentQuestionIndex];
+            const total = QUIZ_QUESTIONS.length;
+            const step = currentQuestionIndex + 1;
+            const percent = Math.round((step / total) * 100);
+
+            setDynamicBackground(q.bgTint || '#FFFDF2', [q.icon, '🥬']);
+
+            document.getElementById('quiz-step-text').textContent = `${step} / ${total}`;
+            document.getElementById('quiz-percent-text').textContent = `${percent}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+            
+            const emojis = ['🌱', '🥬', '🧂', '🏺', '🫧', '🔥', '🍋', '🍲', '🥢', '🔋', '🌙', '💸', '👀', '⚡', '✨'];
+            document.getElementById('quiz-progress-emoji').textContent = emojis[currentQuestionIndex] || '🥬';
+
+            document.getElementById('question-tag').textContent = q.tag;
+            document.getElementById('question-scene-icon').textContent = q.icon;
+            document.getElementById('question-title').textContent = q.title;
+
+            const prevBtn = document.getElementById('btn-prev');
+            prevBtn.style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `neo-btn w-full text-left p-4 rounded-2xl border-3 border-ink flex items-start gap-3.5 transition-all ${
+                    isSelected 
+                    ? 'bg-mustard shadow-neo font-black' 
+                    : 'bg-cream hover:bg-mustard/30 shadow-neo-sm font-bold'
+                }`;
+                btn.style.borderWidth = '3px';
+                btn.onclick = () => selectOption(idx);
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl border-2 border-ink flex-shrink-0 flex items-center justify-center font-display font-black text-sm ${
+                        isSelected ? 'bg-ink text-mustard' : 'bg-white text-ink'
+                    }">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base leading-snug pt-0.5">${opt.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(optionIdx) {
+            userAnswers[currentQuestionIndex] = optionIdx;
+            renderQuestion();
+
+            setTimeout(() => {
+                if (currentQuestionIndex < QUIZ_QUESTIONS.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }, 210);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function calculateSauerkrautRole() {
+            let total = { E: 0, A: 0, C: 0, N: 0 };
+
+            userAnswers.forEach((ansIdx, qIdx) => {
+                if (ansIdx !== null) {
+                    const s = QUIZ_QUESTIONS[qIdx].options[ansIdx].scores;
+                    total.E += s.E;
+                    total.A += s.A;
+                    total.C += s.C;
+                    total.N += s.N;
+                }
+            });
+
+            if (total.N >= 8 && total.E <= 1) return SAUERKRAUT_ROLES.find(r => r.id === 'midnight');
+            if (total.N >= 6 && total.E >= 2) return SAUERKRAUT_ROLES.find(r => r.id === 'artisan');
+            if (total.N >= 5 && total.C <= -2) return SAUERKRAUT_ROLES.find(r => r.id === 'lemon');
+            if (total.A >= 6 && total.E <= 2) return SAUERKRAUT_ROLES.find(r => r.id === 'laotan');
+            if (total.E <= -6 && total.C <= -4) return SAUERKRAUT_ROLES.find(r => r.id === 'meigan');
+            if (total.E <= -4 && total.A <= -3) return SAUERKRAUT_ROLES.find(r => r.id === 'hakka');
+            if (total.A <= -6 && total.C >= 0) return SAUERKRAUT_ROLES.find(r => r.id === 'zen');
+            if (total.E >= 5 && total.A <= 1) return SAUERKRAUT_ROLES.find(r => r.id === 'taiwanese');
+            if (total.E >= 3 && total.N <= -3) return SAUERKRAUT_ROLES.find(r => r.id === 'dongbei');
+            
+            return SAUERKRAUT_ROLES.find(r => r.id === 'golden');
+        }
+
+        function finishQuiz() {
+            setDynamicBackground('#FEFCE8', ['🥬', '✨']);
+            showView('view-loading');
+            
+            const msgs = [
+                '正在整合 15 道情境的社交電池數據...',
+                '正在計算酸度、脆度與怕生指數...',
+                '封甕完成！正在切換為你的專屬酸菜色調...'
+            ];
+            let step = 0;
+            const interval = setInterval(() => {
+                step++;
+                if (msgs[step]) {
+                    document.getElementById('loading-subtext').textContent = msgs[step];
+                }
+            }, 500);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                currentResultRole = calculateSauerkrautRole();
+                // 將結果寫入網址參數，方便直接分享此結果連結
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('role', currentResultRole.id);
+                    window.history.replaceState({}, '', url.toString());
+                } catch (e) {}
+                renderResultPage(currentResultRole);
+                showView('view-result');
+            }, 1550);
+        }
+
+        function renderResultPage(role) {
+            setDynamicBackground(role.bgTheme, role.decoEmojis);
+            document.getElementById('match-section-box').style.backgroundColor = role.color;
+
+            document.getElementById('res-header-bg').style.backgroundColor = role.color;
+            document.getElementById('res-code').textContent = role.code;
+            document.getElementById('res-illustration').innerHTML = role.svg;
+            document.getElementById('res-tagline').textContent = role.tagline;
+            document.getElementById('res-name').textContent = role.name;
+            document.getElementById('res-shyness').textContent = role.shyness;
+            document.getElementById('res-dish').textContent = role.dish;
+            document.getElementById('res-desc').textContent = role.desc;
+            document.getElementById('res-tip').textContent = role.tip;
+
+            const tagsEl = document.getElementById('res-tags');
+            tagsEl.innerHTML = role.tags.map(t => 
+                `<span class="bg-white border-2 border-ink rounded-full px-3 py-1 text-xs font-black shadow-neo-sm">${t}</span>`
+            ).join('');
+
+            document.getElementById('match-role-title').textContent = role.name;
+            document.getElementById('searching-role-name').textContent = role.name;
+            document.getElementById('matched-badge-name').textContent = role.name;
+            document.getElementById('online-count').textContent = Math.floor(Math.random() * 12) + 8;
+
+            document.getElementById('match-idle-box').classList.remove('hidden');
+            document.getElementById('match-searching-box').classList.add('hidden');
+            document.getElementById('match-results-box').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 6. 同款酸菜角色限定配對系統
+        // ==========================================
+        function triggerSameRoleMatch() {
+            if (!currentResultRole) return;
+
+            document.getElementById('match-idle-box').classList.add('hidden');
+            document.getElementById('match-results-box').classList.add('hidden');
+            document.getElementById('match-searching-box').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('match-searching-box').classList.add('hidden');
+                document.getElementById('match-results-box').classList.remove('hidden');
+                renderMatchedSameRolePeers(currentResultRole);
+            }, 1300);
+        }
+
+        function renderMatchedSameRolePeers(role) {
+            const shuffled = [...MOCK_PEER_PROFILES].sort(() => 0.5 - Math.random()).slice(0, 3);
+            const grid = document.getElementById('matched-peers-grid');
+            grid.innerHTML = '';
+
+            shuffled.forEach((peer, index) => {
+                const icebreaker = role.icebreakers[index % role.icebreakers.length];
+                const matchRate = 94 + Math.floor(Math.random() * 6);
+
+                const card = document.createElement('div');
+                card.className = 'bg-white border-4 border-ink rounded-2xl p-4 sm:p-5 shadow-neo flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+                card.innerHTML = `
+                    <div class="space-y-2.5 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="w-10 h-10 rounded-xl border-2 border-ink flex items-center justify-center font-black text-lg" style="background-color: ${role.color}">
+                                🥬
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-black text-base sm:text-lg">${peer.nickname}</span>
+                                    <span class="text-xs font-bold text-zinc-500">${peer.age}歲 · ${peer.area}</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                    <span class="bg-mustard border border-ink text-[11px] font-black px-2 py-0.5 rounded-full">
+                                        同款：${role.name}
+                                    </span>
+                                    <span class="bg-pickled/15 text-pickledDark text-[11px] font-black px-2 py-0.5 rounded-full">
+                                        同類默契 ${matchRate}%
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-zinc-700 font-medium bg-cream p-2.5 rounded-xl border border-ink">
+                            「${peer.bio}」
+                        </p>
+
+                        <div class="text-[11px] font-bold text-zinc-500 flex items-center gap-1">
+                            <span>🍲 想一起吃：</span>
+                            <span class="text-ink font-black">${role.dish}</span>
+                            <span class="mx-1">·</span>
+                            <span class="text-pickledDark">● ${peer.status}</span>
+                        </div>
+                    </div>
+
+                    <div class="sm:w-40 flex-shrink-0">
+                        <button onclick='openInviteModal(${JSON.stringify(peer)}, ${JSON.stringify(icebreaker)})' class="neo-btn w-full bg-pickled text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl border-2 border-ink shadow-neo-sm flex items-center justify-center gap-1.5">
+                            <span>🍲</span>
+                            <span>約吃酸菜料理</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 7. 無痛約飯邀請 Modal 邏輯
+        // ==========================================
+        function openInviteModal(peer, defaultIcebreaker) {
+            selectedPeerForInvite = peer;
+            document.getElementById('invite-peer-name').textContent = peer.nickname;
+            document.getElementById('invite-peer-role').textContent = `同款：${currentResultRole.name}`;
+            document.getElementById('invite-peer-loc').textContent = `📍 ${peer.area} · ${peer.age}歲 · 想吃 ${currentResultRole.dish}`;
+            document.getElementById('invite-peer-avatar').style.backgroundColor = currentResultRole.color;
+            document.getElementById('invite-message-box').value = defaultIcebreaker;
+
+            document.getElementById('invite-action-area').classList.remove('hidden');
+            document.getElementById('invite-sent-banner').classList.add('hidden');
+            document.getElementById('modal-invite').classList.remove('hidden');
+        }
+
+        function closeInviteModal() {
+            document.getElementById('modal-invite').classList.add('hidden');
+        }
+
+        function selectInviteMode(btnEl, modeText) {
+            document.querySelectorAll('.invite-mode-btn').forEach(b => {
+                b.classList.remove('bg-mustard/40');
+                b.classList.add('bg-white');
+            });
+            btnEl.classList.remove('bg-white');
+            btnEl.classList.add('bg-mustard/40');
+
+            const baseMsg = `嗨 ${selectedPeerForInvite.nickname}！我也是「${currentResultRole.name}」🥬 想約你一起去吃【${currentResultRole.dish}】，我們選「${modeText}」好嗎？`;
+            document.getElementById('invite-message-box').value = baseMsg;
+        }
+
+        function sendInviteAction() {
+            document.getElementById('invite-action-area').classList.add('hidden');
+            document.getElementById('invite-sent-banner').classList.remove('hidden');
+            showToast(`已發送約吃「${currentResultRole.dish}」邀請給 ${selectedPeerForInvite.nickname}！`);
+        }
+
+        // ==========================================
+        // 8. 10 種酸菜圖鑑庫與網址分享功能
+        // ==========================================
+        function openEncyclopedia() {
+            const list = document.getElementById('encyclopedia-list');
+            list.innerHTML = SAUERKRAUT_ROLES.map(role => `
+                <div onclick="previewRoleTheme('${role.id}')" class="cursor-pointer bg-white hover:bg-cream transition-colors border-3 border-ink rounded-2xl p-4 shadow-neo-sm flex items-start gap-4" style="border-width: 3px;">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-2xl border-2 border-ink p-1.5" style="background-color: ${role.bgTheme}">
+                        ${role.svg}
+                    </div>
+                    <div class="flex-1 space-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black px-2 py-0.5 rounded-md border border-ink" style="background-color: ${role.color}">${role.code}</span>
+                                <h4 class="font-black text-base sm:text-lg">${role.name}</h4>
+                            </div>
+                            <span class="text-xs font-bold text-zinc-500">怕生：${role.shyness}</span>
+                        </div>
+                        <p class="text-xs font-black text-chili">${role.tagline}</p>
+                        <p class="text-xs text-zinc-600 leading-relaxed">${role.desc}</p>
+                        <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-black text-pickledDark">
+                            <span>🍲 命定料理：${role.dish}</span>
+                            <span class="text-[11px] underline text-zinc-500">🎨 點擊切換此角色背景色</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-encyclopedia').classList.remove('hidden');
+        }
+
+        function previewRoleTheme(roleId) {
+            const role = SAUERKRAUT_ROLES.find(r => r.id === roleId);
+            if (role) {
+                setDynamicBackground(role.bgTheme, role.decoEmojis);
+                showToast(`已切換為「${role.name}」的專屬背景氛圍！`);
+            }
+        }
+
+        function closeEncyclopedia() {
+            document.getElementById('modal-encyclopedia').classList.add('hidden');
+        }
+
+        function copyTextToClipboard(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+        }
+
+        function copyShareLink() {
+            const currentUrl = window.location.href;
+            copyTextToClipboard(currentUrl);
+            showToast('已複製網站連結！傳給朋友點開就能直接測驗～');
+        }
+
+        function copyResultText() {
+            if (!currentResultRole) return;
+            const currentUrl = window.location.href;
+            const shareText = `【酸菜靈魂圖鑑測驗】\n我是「${currentResultRole.name}」(${currentResultRole.code})！\n${currentResultRole.tagline}\n🫣 怕生指數：${currentResultRole.shyness}\n🍲 命定料理：${currentResultRole.dish}\n👉 點連結來測測看你是不是我的同款酸菜飯友：\n${currentUrl}`;
+
+            copyTextToClipboard(shareText);
+            showToast('已複製你的酸菜結果與網址連結！');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2800);
+        }
+
+        // 網頁載入時檢查網址是否有 ?role=xxx 參數（方便分享直接開啟指定結果）
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const sharedRoleId = params.get('role');
+                if (sharedRoleId) {
+                    const foundRole = SAUERKRAUT_ROLES.find(r => r.id === sharedRoleId);
+                    if (foundRole) {
+                        currentResultRole = foundRole;
+                        renderResultPage(foundRole);
+                        showView('view-result');
+                    }
+                }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
